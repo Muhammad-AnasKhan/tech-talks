@@ -1,0 +1,9 @@
+{
+  "name": "chai-shop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "reset": "sh scripts/reset.sh"
+  }
+}
