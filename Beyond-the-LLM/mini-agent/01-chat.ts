@@ -1,3 +1,17 @@
+/* SAMPLE OUTPUT · node 01-chat.ts
+ * Illustrative, not a recorded run: the model's wording, the number of turns and the token counts will differ.
+ *
+ * I'd be happy to help, but I can't see your repository. Could you paste:
+ *   1. the failing test output (the full error message),
+ *   2. the test file, and
+ *   3. the code it tests?
+ * In the meantime, common causes of failing tests are off-by-one errors, wrong units
+ * (for example a percentage used as a whole number), async code that isn't awaited...
+ *
+ * [stop_reason: end_turn · input tokens: 22]
+ *
+ * The point on stage: a good answer, and still a guess. It has never seen the repo.
+ */
 // 01-chat.ts: the model on its own. No tools, no loop, no access to anything.
 // Cold open: "fix the failing test in my repo" → it can only guess, because it has never seen the repo.
 import Anthropic from "@anthropic-ai/sdk";
