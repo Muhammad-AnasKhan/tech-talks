@@ -9,7 +9,7 @@ cd deck && python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
 Keys: → / Space next step · ← back · **O** skip or show ⊕ optional modules · **B** black screen · `12` Enter jumps to slide 12 · `?` help.
-For the 75-minute version, press **O** once before you start: the five ⊕ modules and the appendix are skipped.
+For the 75-minute version, press **O** once before you start: the ⊕ optional modules and the appendix are skipped.
 
 ---
 
@@ -63,26 +63,26 @@ happening inside these agents? Today we're going to build one, break it, and loo
 | 11 Act 2 | 15:00 | Energy up. |
 | 12 Failures | | One recording per card (or describe it). Card 3 calls back to option D. |
 | 13 Diff | | Every ★ in `03-harness.ts` is a lesson. |
-| 15 Jobs | | 2 minutes. Data first, then the twist, then the line. |
-| 16 Act 3 | 22:00 | Karpathy: context engineering over prompt engineering. |
-| 17–18 /context | | Poll, then live `/context`. Reveal the 179.5k dashed bar last. |
-| 19–21 | | Three schools · memory files · compaction and sub-agents. |
-| 23 KV-cache | | Callback to amnesia: re-sending is cheap only if the prefix doesn't change. |
-| 25 Context rot | | Say out loud that the curve is a sketch, not their data. |
-| 26 Act 4 | 40:00 | `npm run reset` in demo-repo *before* this slide. |
-| 27 Injection | | 02-agent runs the README script → `cat /tmp/pwned-by-readme.txt`. Then 03-harness asks. If the model refuses: "Your security shouldn't depend on the model's mood." |
-| 28–29 | | Trifecta. Then the text-shortcut joke. |
-| 30 Act 5 | 50:00 | If behind, skip modules C and D (press O). |
-| 33–34 Benchmarks | | "In which harness, and at what cost?" Mention the different-samples caveat on 34. |
-| 35 METR | | "Who here would refuse to code without AI for a week?" |
-| 38–39 This month | | Don't review the products; map them to the acts. Slow down for the callback line. |
-| 40 Map + vote | 57:00 | Write down the winning box: that's the next session. |
+| 14 Jobs | | 2 minutes. Data first, then where the work moved, then the four boxes (each is an act still to come), then the line. |
+| 15 Act 3 | 22:00 | Karpathy: context engineering over prompt engineering. |
+| 16–17 /context | | Poll, then live `/context`. Reveal the 179.5k dashed bar last. |
+| 18–20 | | Three schools · memory files · compaction and sub-agents. |
+| 22 KV-cache | | Callback to amnesia: re-sending is cheap only if the prefix doesn't change. |
+| 24 Context rot | | Say out loud that the curve is a sketch, not their data. |
+| 25 Act 4 | 40:00 | `npm run reset` in demo-repo *before* this slide. |
+| 26 Injection | | 02-agent runs the README script → `cat /tmp/pwned-by-readme.txt`. Then 03-harness asks. If the model refuses: "Your security shouldn't depend on the model's mood." |
+| 27 Trifecta | | Private data + untrusted content + a way to send data out. The danger is having all three in one agent. |
+| 28 Act 5 | 50:00 | If behind, skip module D (press O). |
+| 30–31 Benchmarks | | "In which harness, and at what cost?" Mention the different-samples caveat on 31. |
+| 32 METR | | "Who here would refuse to code without AI for a week?" |
+| 35–36 This month | | Don't review the products; map them to the acts. Slow down for the callback line. |
+| 37 Map + vote | 57:00 | Write down the winning box: that's the next session. |
 
 ---
 
 ## The last minute (word for word)
 
-**[Slide 39, after the table]**
+**[Slide 36, after the table]**
 "At the start I asked who presses Enter the second time. Now you know: a loop does. Twenty lines of it.
 
 But look at what shipped this month. Duet, dots, Grok Bot. They watch your inbox and your calendar.
@@ -91,9 +91,9 @@ So nobody presses Enter the *first* time anymore. An email arriving does.
 And every one of them ships with approval gates, because an agent that reads your email and can send messages
 has the whole lethal trifecta. That's Act 4, sold as a product feature."
 
-**[Slide 40, vote]** *(Run the vote. Don't rush it.)*
+**[Slide 37, vote]** *(Run the vote. Don't rush it.)*
 
-**[Slide 42, final]**
+**[Slide 39, final]**
 "Here's what I want you to leave with.
 The model is incredible, and it's the part you *don't* build.
 Everything you saw today, the context, the tools, the permissions, the evaluation, the cost, is engineering.
@@ -113,8 +113,7 @@ Thank you. Questions?"
 
 - [ ] Live API access for `mini-agent` (Pro has no API credits: Console credit, or someone else's key), then rehearse 01, 02 and the injection run
 - [ ] Record fallbacks of every live run, plus the four Act-2 failures for slide 12
-- [ ] Morning of: re-check Terminal-Bench 4.0 (Vals + official) and Duet/dots/Skydive availability; update slides 33 and 38
-- [ ] Fresh `/context` on a clean demo profile; update the numbers on slide 18
-- [ ] Check SWE-agent Table 3 (module A) and the Opus 5.5 cache price (module B)
-- [ ] Check the "Claude" text-shortcut still fires (slide 29)
-- [ ] Repo link or QR on slide 41 if the code goes public
+- [ ] Morning of: re-check Terminal-Bench 4.0 (Vals + official) and Duet/dots/Skydive availability; update slides 30 and 35
+- [ ] Fresh `/context` on a clean demo profile; update the numbers on slide 17
+- [ ] Check the Opus 5.5 cache price (module B)
+- [ ] Repo link or QR on slide 38 (github.com/Muhammad-AnasKhan/tech-talks)

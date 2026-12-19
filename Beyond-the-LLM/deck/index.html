@@ -456,62 +456,35 @@ actual   <span class="r">-10550</span></div>
   </aside>
 </section>
 
-<section data-optional>
-  <span class="tag eng">Engineers</span>
-  <div class="kicker">⊕ Module A · Tool design</div>
-  <h2>Your tools are a UI. The user is the model.</h2>
-  <div class="grid2">
-    <div>
-      <div class="label">SWE-agent, 2024 · how many lines should "open file" show?</div>
-      <div class="opts" style="grid-template-columns:1fr;margin-top:12px">
-        <div class="opt"><b>A</b> 30 lines</div>
-        <div class="opt step right"><b>B</b> 100 lines · <span class="small">best of the three</span></div>
-        <div class="opt"><b>C</b> The whole file</div>
-      </div>
-      <p class="small muted" style="margin-top:18px">The size of a file viewer alone moved the solve rate. They called it the agent–computer interface.</p>
-    </div>
-    <div>
-      <div class="label">The bad-tool trap</div>
-<pre class="code" style="font-size:21px">search("TODO")  <span class="c">// no matches</span>
-→ []
-search("TODO")  <span class="c">// permission denied</span>
-→ []</pre>
-      <p class="small" style="margin-top:18px">Two different worlds, one identical answer. The model will confidently conclude "there are no TODOs".</p>
-      <p class="small accent"><b>Errors must say what happened and what to try next.</b></p>
-    </div>
-  </div>
-  <div class="src">Yang et al., SWE-agent: Agent-Computer Interfaces (2024), arxiv.org/abs/2405.15793</div>
-  <aside class="notes">
-    <ul>
-      <li>Vote first, then reveal. Most people pick C ("more context is better"). That's the lesson.</li>
-      <li><b>Check Table 3 in the paper before the talk</b> and quote the exact numbers if you want them.</li>
-    </ul>
-  </aside>
-</section>
-
 <section>
   <span class="tag all">Everyone</span>
   <div class="kicker">The elephant in the room</div>
   <h2>"So… is AI taking our jobs?"</h2>
-  <div class="grid2">
-    <div class="card">
-      <div class="label">The honest data · Stanford, 2026</div>
-      <p>Young workers in AI-exposed jobs: a <b>19% employment gap</b> (Aug 2026 revision).</p>
-      <p>Early-career software developers: <b>still declining</b> in payroll data through Sep 2026.</p>
-      <p class="small muted" style="margin:0">Descriptive, not causal. Interest rates are part of the story too.</p>
+  <div class="grid2" style="gap:30px">
+    <div class="card" style="padding:22px 26px">
+      <div class="label">The fear has data · Stanford, 2026</div>
+      <p style="margin:8px 0">A <b>19% employment gap</b> for young workers in AI-exposed jobs. Early-career developers <b>still declining</b> through Sep 2026.</p>
+      <p class="tiny muted" style="margin:0">Descriptive, not causal. Interest rates are part of the story.</p>
     </div>
-    <div class="card accent step">
-      <div class="label">The twist · OpenAI, Feb 2026</div>
-      <p>~1M lines of product code. <b>Zero written by hand.</b></p>
-      <p>Their conclusion: the team's main job became <i>"enabling the agents to do useful work."</i></p>
-      <p class="small muted" style="margin:0">Early progress was slow because of the environment, not the model.</p>
+    <div class="card accent step" style="padding:22px 26px">
+      <div class="label">The work moved · OpenAI, Feb 2026</div>
+      <p style="margin:8px 0">~1M lines shipped, <b>zero typed by hand.</b> The team's job became <i>"enabling the agents to do useful work."</i></p>
+      <p class="tiny muted" style="margin:0">What slowed them down was the environment, not the model.</p>
     </div>
   </div>
-  <p class="quote step" style="font-size:40px;margin-top:40px">Typing code is getting cheap. Engineering the system around the model isn't.</p>
+  <div class="label step" style="margin-top:30px">What still needs an engineer: the rest of this talk</div>
+  <div class="step" style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:12px">
+    <div class="card teal" style="padding:18px 20px"><div class="label">Act 3</div><p style="margin:4px 0 0;font-size:24px">Decide what the model <b>sees</b></p></div>
+    <div class="card teal" style="padding:18px 20px"><div class="label">Act 4</div><p style="margin:4px 0 0;font-size:24px">Decide what it can <b>touch</b></p></div>
+    <div class="card teal" style="padding:18px 20px"><div class="label">Act 5</div><p style="margin:4px 0 0;font-size:24px">Decide how it <b>proves</b> it worked</p></div>
+    <div class="card teal" style="padding:18px 20px"><div class="label">Always</div><p style="margin:4px 0 0;font-size:24px">Decide what's <b>worth building</b></p></div>
+  </div>
+  <p class="quote step" style="font-size:38px;margin-top:30px">Typing code is getting cheap. Engineering the system around the model isn't.</p>
   <div class="src">Brynjolfsson et al., "Canaries in the Coal Mine", Stanford DEL (Aug 2026 update; Oct 2026 slides) · openai.com/index/harness-engineering (Feb 2026)</div>
   <aside class="notes">
     <ul>
-      <li>2 minutes. Don't dodge, don't hype. Name the fear with real data first.</li>
+      <li>2 minutes. Don't dodge, don't hype. Name the fear with real data first, then show where the work moved.</li>
+      <li>Walk the four boxes fast: each one is an act still to come. This slide is the promise; the rest of the talk pays it off.</li>
       <li><b>Line:</b> "Knowing what to build, how to verify it, and how to engineer the system around the model is getting more valuable. This whole talk is about that second job."</li>
     </ul>
   </aside>
@@ -735,8 +708,8 @@ discountPercent is a whole number (10 = 10%)</pre>
   <h2>Agents mostly read. So reading has to be cheap.</h2>
   <div class="grid2" style="align-items:center">
     <div class="bars">
-      <div class="bar-row" style="grid-template-columns:230px 1fr"><div class="name">Input, uncached</div><div class="bar-track"><div class="bar accent" style="width:400px"></div><span class="bar-val" style="left:400px">$4.00</span></div></div>
-      <div class="bar-row" style="grid-template-columns:230px 1fr"><div class="name">Input, cache read</div><div class="bar-track"><div class="bar teal" style="width:20px"></div><span class="bar-val" style="left:20px">$0.20</span></div></div>
+      <div class="bar-row" style="grid-template-columns:230px 1fr"><div class="name">Input, uncached</div><div class="bar-track"><div class="bar accent" style="width:300px"></div><span class="bar-val" style="left:300px">$4.00</span></div></div>
+      <div class="bar-row" style="grid-template-columns:230px 1fr"><div class="name">Input, cache read</div><div class="bar-track"><div class="bar teal" style="width:15px"></div><span class="bar-val" style="left:15px">$0.20</span></div></div>
       <p class="tiny muted" style="margin-left:252px">per million input tokens · Claude Opus 5.5 list price, Dec 2026</p>
     </div>
     <div>
@@ -853,22 +826,6 @@ time, prime the local test cache:
   </aside>
 </section>
 
-<section>
-  <span class="tag all">Everyone</span>
-  <div style="display:flex;flex-direction:column;justify-content:center;height:100%;align-items:center;text-align:center">
-    <div class="kicker">A true story from my Mac</div>
-    <p class="quote" style="font-size:50px">I set up a text shortcut. Now when I type "Claude", I get:</p>
-    <div class="term" style="font-size:40px;margin-top:30px;padding:30px 44px"><span class="p">$</span> claude --dangerously-skip-permissions</div>
-    <p class="small muted step" style="margin-top:40px">The flag is called "dangerously" for a reason. Use it inside a container or a throwaway VM, never on the laptop with your SSH keys.</p>
-  </div>
-  <aside class="notes">
-    <ul>
-      <li>Laugh line. Check the text-replacement snippet still works before the talk.</li>
-      <li>Honest version: "I do this too, in a sandbox. The point is to know which room you're in."</li>
-    </ul>
-  </aside>
-</section>
-
 <!-- ═════════════════════════ ACT 5 ═════════════════════════ -->
 
 <section class="divider">
@@ -876,7 +833,7 @@ time, prime the local test cache:
   <div class="kicker">Act 5 · From harness to autonomy</div>
   <h1>The harness is<br>the product.</h1>
   <p>Same model, different harness: different score, different bill, different trust.</p>
-  <aside class="notes"><p><b>⏱ ~50:00.</b> Pace check. If behind, skip modules C and D.</p></aside>
+  <aside class="notes"><p><b>⏱ ~50:00.</b> Pace check. If behind, skip module D.</p></aside>
 </section>
 
 <section>
@@ -891,24 +848,6 @@ time, prime the local test cache:
   </div>
   <p class="quote" style="font-size:44px;margin-top:50px">Our agent fixed the bug because <code style="font-size:.85em">npm test</code> existed. <span class="muted">Without it, it would have guessed and said "done".</span></p>
   <aside class="notes"><ul><li>The fastest way to make any agent better on your codebase: make your feedback loops fast and trustworthy. Same advice as for humans.</li></ul></aside>
-</section>
-
-<section data-optional>
-  <span class="tag sr">Senior</span>
-  <div class="kicker">⊕ Module C · pass@k vs pass^k</div>
-  <h2>80% per run sounds great. Until it runs nightly.</h2>
-  <div class="grid2" style="align-items:center">
-    <div class="bars">
-      <div class="bar-row" style="grid-template-columns:300px 1fr"><div class="name">pass@3 <span class="muted tiny">at least one works</span></div><div class="bar-track"><div class="bar teal" style="width:496px"></div><span class="bar-val" style="left:496px">99.2%</span></div></div>
-      <div class="bar-row" style="grid-template-columns:300px 1fr"><div class="name">pass^3 <span class="muted tiny">all three work</span></div><div class="bar-track"><div class="bar accent" style="width:256px"></div><span class="bar-val" style="left:256px">51.2%</span></div></div>
-      <p class="tiny muted" style="margin-left:322px">same agent, 80% success per run, 3 runs · axis 0–100%</p>
-    </div>
-    <div>
-      <p><code>1 − 0.2³ = 0.992</code><br><code>0.8³ = 0.512</code></p>
-      <p>A coding assistant you retry needs pass@k. <b>An overnight job that must not fail needs pass^k.</b></p>
-    </div>
-  </div>
-  <aside class="notes"><ul><li>Ask the room which metric their use case needs before revealing the bars.</li></ul></aside>
 </section>
 
 <section>
